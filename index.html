@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyNest - Student Productivity</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>StudyNest 🌷</h1>
+        <p>Your personal productivity space</p>
+        <button onclick="toggleDarkMode()" id="darkModeBtn">
+    🌙 Dark Mode
+</button>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#tasks">My Tasks</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#notes">Notes</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="home">
+
+        <h2>Welcome Back, Student! 👋</h2>
+
+        <p>Make today productive and meaningful.</p>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+            <!-- Daily Progress Tracker -->
+<div class="card" id="progress">
+
+    <h3>📊 Daily Progress</h3>
+
+    <p>Track your daily achievements.</p>
+
+    <div class="progress-details">
+
+        <p>Total Tasks: <span id="totalTasks">0</span></p>
+
+        <p>Completed: <span id="completedTasks">0</span></p>
+
+        <p>Pending: <span id="pendingTasks">0</span></p>
+
+        <h2 id="progressPercentage">0%</h2>
+
+    </div>
+
+    <div class="progress-bar">
+
+        <div id="progressFill"></div>
+
+    </div>
+    <section class="quote-card">
+    <h2>🌷 Daily Motivation</h2>
+    <p id="dailyQuote">
+        "Success is the sum of small efforts repeated every day."
+    </p>
+    <button onclick="newQuote()">New Quote</button>
+</section>
+<section class="goals-card">
+    <h2>🎯 My Study Goals</h2>
+
+    <input type="text" id="goalInput"
+        placeholder="Enter your study goal">
+
+    <button onclick="addGoal()">Add Goal</button>
+
+    <ul id="goalList"></ul>
+</section>
+<section class="subject-card">
+    <h2>📚 Subject Study Tracker</h2>
+
+    <input type="text" id="subjectName"
+        placeholder="Enter subject name">
+
+    <input type="number" id="studyHours"
+        placeholder="Hours studied" min="0.1" step="0.1">
+
+    <button onclick="addSubject()">Add Subject</button>
+
+    <ul id="subjectList"></ul>
+</section>
+<section class="summary-card">
+    <h2>📊 My Study Summary</h2>
+
+    <h3>Total Study Hours: <span id="totalStudyHours">0</span></h3>
+
+    <div id="studySummary"></div>
+</section>
+<section class="calendar-card">
+    <h2>📅 Weekly Study Planner</h2>
+
+    <select id="calendarDay">
+        <option value="">Select Day</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+    </select>
+
+    <input type="text" id="calendarTask"
+        placeholder="Enter your study plan">
+
+    <button onclick="addCalendarTask()">Add Plan</button>
+
+    <div id="calendarList"></div>
+</section>
+
+</div>
+
+            <!-- My Tasks -->
+            <div class="card" id="tasks">
+
+                <h3>📝 My Tasks</h3>
+
+                <p>Manage your daily tasks.</p>
+
+                <div class="task-input">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter your task"
+                    >
+
+                    <button onclick="addTask()">
+                        Add Task
+                    </button>
+
+                </div>
+
+                <ul id="taskList"></ul>
+
+            </div>
+
+
+            <!-- Study Timetable -->
+            <div class="card" id="timetable">
+
+                <h3>📚 Study Timetable</h3>
+
+                <p>Organise your study schedule.</p>
+
+                <div class="schedule-input">
+
+                    <input
+                        type="text"
+                        id="subjectInput"
+                        placeholder="Enter subject"
+                    >
+
+                    <select id="dayInput">
+
+                        <option value="">Select Day</option>
+
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                        <option>Sunday</option>
+
+                    </select>
+
+                    <input
+                        type="time"
+                        id="timeInput"
+                    >
+
+                    <button onclick="addSchedule()">
+                        Add Schedule
+                    </button>
+
+                </div>
+
+                <ul id="scheduleList"></ul>
+
+            </div>
+
+
+            <!-- Quick Notes -->
+           <!-- Quick Notes -->
+<div class="card" id="notes">
+
+    <h3>📖 Quick Notes</h3>
+    <p>Write and save your important notes.</p>
+
+    <div class="notes-input">
+
+        <input
+            type="text"
+            id="noteTitle"
+            placeholder="Enter note title"
+        >
+
+        <textarea
+            id="noteContent"
+            placeholder="Write your notes here..."
+            rows="5"
+        ></textarea>
+
+        <button onclick="addNote()">Save Note</button>
+
+    </div>
+
+    <div id="notesList"></div>
+
+</div>
+
+
+            <!-- Focus Timer -->
+            <!-- Focus Timer -->
+<div class="card" id="timer">
+
+    <h3>⏰ Focus Timer</h3>
+
+    <p>Stay focused and avoid distractions.</p>
+
+    <h2 id="timerDisplay">25:00</h2>
+
+    <div class="timer-buttons">
+
+        <button onclick="startTimer()">
+            Start
+        </button>
+
+        <button onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button onclick="resetTimer()">
+            Reset
+        </button>
+
+    </div>
+
+</div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>Made with ❤️ for students | StudyNest 2026</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

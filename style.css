@@ -1,0 +1,567 @@
+/* General styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f1ff;
+    color: #333;
+}
+
+/* Header */
+
+header {
+    background-color: #8b72c1;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* Navigation */
+
+nav {
+    background-color: white;
+    padding: 18px;
+    text-align: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #7656a8;
+    margin: 15px;
+    font-weight: bold;
+}
+
+/* Main section */
+
+main {
+    padding: 35px;
+    text-align: center;
+}
+
+main h2 {
+    color: #7656a8;
+    margin-bottom: 12px;
+}
+
+main > p {
+    color: #777;
+}
+
+/* Dashboard cards */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background-color: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #7656a8;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #777;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #7656a8;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    main {
+        padding: 20px;
+    }
+}
+/* Task section */
+
+.task-input {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.task-input input {
+    width: 70%;
+    padding: 10px;
+    border: 1px solid #d5c8eb;
+    border-radius: 6px;
+}
+
+.task-input button {
+    background-color: #8b72c1;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#taskList {
+    list-style: none;
+    margin-top: 20px;
+}
+
+#taskList li {
+    background-color: #f5f1ff;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+#taskList li span {
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.delete-btn {
+    background-color: #e88b9b;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* Study timetable */
+
+.schedule-input {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.schedule-input input,
+.schedule-input select {
+    padding: 10px;
+    border: 1px solid #d5c8eb;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.schedule-input button {
+    background-color: #8b72c1;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#scheduleList {
+    list-style: none;
+    margin-top: 15px;
+}
+
+#scheduleList li {
+    background: #f5f1ff;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+/* Quick Notes */
+
+.notes-input {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.notes-input input,
+.notes-input textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5c8eb;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.notes-input textarea {
+    resize: vertical;
+}
+
+.notes-input button {
+    background-color: #8b72c1;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#notesList {
+    margin-top: 20px;
+}
+
+.note-item {
+    background-color: #f5f1ff;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.note-item h4 {
+    color: #7656a8;
+    margin-bottom: 8px;
+}
+
+.note-item p {
+    color: #555;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 10px;
+}
+
+.note-item button {
+    background-color: #e88b9b;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* Focus Timer */
+
+#timerDisplay {
+    font-size: 45px;
+    color: #7656a8;
+    margin: 25px 0;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.timer-buttons button {
+    background-color: #8b72c1;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.timer-buttons button:hover {
+    background-color: #7656a8;
+}
+/* Daily Progress Tracker */
+
+.progress-details {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.progress-details p {
+    margin: 12px 0;
+    color: #7656a8;
+}
+
+#progressPercentage {
+    text-align: center;
+    font-size: 32px;
+    color: #8b72c1;
+    margin: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 15px;
+    background-color: #e8def8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background-color: #8b72c1;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+.quote-card {
+    background: #f1eaff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.quote-card h2 {
+    color: #7041a6;
+}
+
+.quote-card p {
+    color: #49345f;
+    font-size: 16px;
+    margin: 15px 0;
+}
+
+.quote-card button {
+    background: #8054b8;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.goals-card {
+    background: #f8efff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+}
+
+.goals-card h2 {
+    color: #7041a6;
+}
+
+.goals-card input {
+    padding: 10px;
+    width: 65%;
+    border: 1px solid #c9b4e8;
+    border-radius: 8px;
+}
+
+.goals-card button {
+    background: #8054b8;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.goals-card li {
+    margin: 12px 0;
+}
+.subject-card {
+    background: #eee8ff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+}
+
+.subject-card h2 {
+    color: #7041a6;
+}
+
+.subject-card input {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #c9b4e8;
+    border-radius: 8px;
+}
+
+.subject-card button {
+    background: #8054b8;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.summary-card {
+    background: #f4eaff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+}
+
+.summary-card h2 {
+    color: #7041a6;
+}
+
+.summary-card h3 {
+    color: #8054b8;
+}
+
+#studySummary p {
+    padding: 8px;
+    background: white;
+    border-radius: 8px;
+    margin: 8px 0;
+}
+.calendar-card {
+    background: #f1eaff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+}
+
+.calendar-card h2 {
+    color: #7041a6;
+}
+
+.calendar-card input,
+.calendar-card select {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #c9b4e8;
+    border-radius: 8px;
+}
+
+.calendar-card button {
+    background: #8054b8;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.calendar-item {
+    background: white;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+body.dark-mode {
+    background: #1e1b2e;
+    color: #ffffff;
+}
+
+body.dark-mode .card,
+body.dark-mode section,
+body.dark-mode .quote-card,
+body.dark-mode .goals-card,
+body.dark-mode .subject-card,
+body.dark-mode .summary-card,
+body.dark-mode .calendar-card {
+    background: #302943;
+    color: white;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p {
+    color: #ffffff;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #453957;
+    color: white;
+    border: 1px solid #8065a5;
+}
+
+body.dark-mode li,
+body.dark-mode .calendar-item {
+    background: #453957;
+    color: white;
+}
+/* Mobile Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 15px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .dashboard,
+    .container {
+        display: block;
+        width: 100%;
+    }
+
+    .card,
+    section {
+        width: 100%;
+        margin: 12px 0;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        margin: 5px 0;
+        max-width: 100%;
+    }
+
+    .quote-card,
+    .goals-card,
+    .subject-card,
+    .summary-card,
+    .calendar-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
